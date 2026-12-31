@@ -3,13 +3,20 @@ Quick Start User Guide
 
 https://slurm.schedmd.com/quickstart.html
 
-Overview
+**Overview**
 
 Slurm is an open source, fault-tolerant, and highly scalable cluster management and job scheduling system for large and small Linux clusters. Slurm requires no kernel modifications for its operation and is relatively self-contained. As a cluster workload manager, Slurm has three key functions. First, it allocates exclusive and/or non-exclusive access to resources (compute nodes) to users for some duration of time so they can perform work. Second, it provides a framework for starting, executing, and monitoring work (normally a parallel job) on the set of allocated nodes. Finally, it arbitrates contention for resources by managing a queue of pending work.
 
-Architecture
+Slurm es un sistema de gestión de clústeres y planificación de tareas —de código abierto, tolerante a fallos y altamente escalable— diseñado para clústeres Linux, tanto grandes como pequeños. Slurm no requiere modificaciones en el núcleo (kernel) para su funcionamiento y es un sistema relativamente autónomo. Como gestor de cargas de trabajo en clústeres, Slurm desempeña tres funciones clave. En primer lugar, asigna a los usuarios acceso —exclusivo o no exclusivo— a los recursos (nodos de cómputo) durante un periodo de tiempo determinado, permitiéndoles así realizar sus tareas. En segundo lugar, proporciona un marco para iniciar, ejecutar y supervisar el trabajo (generalmente, un proceso paralelo) en el conjunto de nodos asignados. Por último, gestiona la competencia por los recursos mediante la administración de una cola de tareas pendientes.
+
+
+**Architecture**
 
 As depicted in Figure 1, Slurm consists of a slurmd daemon running on each compute node and a central slurmctld daemon running on a management node (with optional fail-over twin). The slurmd daemons provide fault-tolerant hierarchical communications. The user commands include: sacct, sacctmgr, salloc, sattach, sbatch, sbcast, scancel, scontrol, scrontab, sdiag, sh5util, sinfo, sprio, squeue, sreport, srun, sshare, sstat, strigger, sview, and swait. All of the commands can run anywhere in the cluster.
+
+Tal como se muestra en la Figura 1, Slurm consta de un demonio ``slurmd`` que se ejecuta en cada nodo de cómputo y un demonio central ``slurmctld` que se ejecuta en un nodo de gestión (con la opción de contar con una instancia de respaldo para casos de fallo). Los demonios `slurmd` proporcionan comunicaciones jerárquicas tolerantes a fallos. Los comandos a disposición del usuario incluyen: `sacct`, `sacctmgr`, `salloc`, `sattach`, `sbatch`, `sbcast`, `scancel`, `scontrol`, `scrontab`, `sdiag`, `sh5util`, `sinfo`, `sprio`, `squeue`, `sreport`, `srun`, `sshare`, `sstat`, `strigger`, `sview` y `swait`. Todos estos comandos pueden ejecutarse desde cualquier lugar dentro del clúster.
+
+.. image:: arch.gif 
 
 The entities managed by these Slurm daemons, shown in Figure 2, include nodes, the compute resource in Slurm, partitions, which group nodes into logical (possibly overlapping) sets, jobs, or allocations of resources assigned to a user for a specified amount of time, and job steps, which are sets of (possibly parallel) tasks within a job. The partitions can be considered job queues, each of which has an assortment of constraints such as job size limit, job time limit, users permitted to use it, etc. Priority-ordered jobs are allocated nodes within a partition until the resources (nodes, processors, memory, etc.) within that partition are exhausted. Once a job is assigned a set of nodes, the user is able to initiate parallel work in the form of job steps in any configuration within the allocation. For instance, a single job step may be started that utilizes all nodes allocated to the job, or several job steps may independently use a portion of the allocation.
 
