@@ -7,3 +7,14 @@
 .rst-content code, .rst-content pre {
     font-size: 18px;
 }
+
+.red {
+    color: #d9534f;
+}
+
+.blue {
+    color: #0275d8;
+    font-weight: bold;
+}
+
+
