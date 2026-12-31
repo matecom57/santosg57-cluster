@@ -1,0 +1,9 @@
+/* Change main body text size */
+.rst-content p, .rst-content li {
+    font-size: 18px;
+}
+
+/* Change inline code and code block size */
+.rst-content code, .rst-content pre {
+    font-size: 18px;
+}
